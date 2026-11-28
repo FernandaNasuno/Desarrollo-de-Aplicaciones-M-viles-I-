@@ -1,0 +1,65 @@
+Actúa como un desarrollador senior de Android especializado en Kotlin y Jetpack Compose (Material 3).
+
+Quiero que generes el proyecto completo de Android Studio para la app de moda **MadNass ("Siempre Únicos")**, tomando como referencia obligatoria los archivos ubicados en la carpeta `DisenodeAM1/`:
+- `DisenodeAM1/Manual de Identidad.jpg` (identidad visual, paleta de colores y tipografía)
+- `DisenodeAM1/Logo.jpg` (logotipo e isotipo)
+- `DisenodeAM1/WF AF.jpg` (Wireframe de Alta Fidelidad — referencia principal de diseño, jerarquía y ubicación exacta de botones)
+- `DisenodeAM1/WF BF.jpg` (Wireframe de Baja Fidelidad — referencia funcional de flujo)
+
+### 1. Estructura de versionado y proyecto Android
+- Crea una carpeta nueva por cada versión, empezando por `v1.0` en la raíz del proyecto (por ejemplo: `v1.0/`, y futuras iteraciones como `v1.1/`, `v2.0/`).
+- Dentro de `v1.0/`, genera la estructura completa y válida de un proyecto de Android Studio en **Kotlin + Jetpack Compose** (`settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml` o configuración de dependencias, `app/build.gradle.kts`, `app/src/main/AndroidManifest.xml`, `app/src/main/java/...`, `app/src/main/res/...` con recursos `drawable`, `values`, `font`, etc.).
+- Organiza el código de forma limpia (por ejemplo: `ui/theme/`, `ui/screens/`, `ui/components/`, `ui/navigation/`).
+
+### 2. Identidad Visual (según `Manual de Identidad.jpg` y `Logo.jpg`)
+- **Colores:**
+  - Primario (Verde Esmeralda): `#005F43`
+  - Secundario / Bordes / Detalles metálicos (Plata / Gris): `#A6A6A6`
+  - Fondo principal (Blanco): `#FFFFFF`
+  - Texto y alto contraste (Negro / Carbón): `#1A1A1A`
+- **Tipografía:**
+  - Titulares: **Montserrat** (Bold/SemiBold).
+  - Cuerpo, inputs y botones secundarios: **Inter** u **Open Sans**.
+- **Logotipo e isotipo:**
+  - Incluye el isotipo de la corona/bolsa de MadNass y el texto "Mad" en Verde Esmeralda (`#005F43`), "Nass" en tono Plata/Gris (`#A6A6A6`), y el eslogan "Siempre Únicos" en `#005F43`. Copia o adapta los recursos gráficos necesarios en `res/drawable/`.
+
+### 3. Pantallas y ubicación exacta de elementos (según `WF AF.jpg`)
+
+#### Pantalla 1: Splash (`SplashScreen`)
+Ubica los elementos exactamente en este orden vertical sobre fondo blanco (`#FFFFFF`):
+1. **Superior centrado:** Isotipo de MadNass + logotipo **"MadNass"** + eslogan **"Siempre Únicos"**.
+2. **Centro:** Contenedor con esquinas redondeadas que muestra la imagen visual de moda urbana (usa un recurso `drawable` o placeholder estilizado acorde).
+3. **Debajo de la imagen:** Texto titular centrado en negrita (`#1A1A1A`): **"¡La mejor moda, a un toque!"**.
+4. **Botón principal:** Botón tipo píldora (esquinas totalmente redondeadas) en Verde Esmeralda (`#005F43`) con texto blanco centrado: **"Empezar"**, que navega a la Pantalla 2 (también puedes contemplar transición automática tras 3 segundos o al pulsar "Empezar").
+5. **Inferior:** Barra de progreso horizontal con degradado de Verde Esmeralda (`#005F43`) a Plata (`#A6A6A6`).
+
+#### Pantalla 2: Autenticación (`AuthScreen`)
+Ubica los elementos exactamente en este orden vertical sobre fondo blanco (`#FFFFFF`):
+1. **Encabezado:** Título grande alineado a la izquierda en dos líneas: **"Bienvenida\na MadNass"** (`#1A1A1A`, negrita) y a la derecha el isotipo pequeño de MadNass.
+2. **Banner superior:** Tarjeta horizontal con esquinas redondeadas con fotografía/recurso de prendas de ropa y el isotipo blanco de MadNass centrado encima.
+3. **Campos de entrada (con bordes redondeados en `#A6A6A6`):**
+   - Campo **"Correo electrónico"** con icono de usuario/persona a la izquierda.
+   - Campo **"Contraseña"** con icono de candado a la izquierda e icono de ojo a la derecha para alternar visibilidad (mostrar/ocultar contraseña).
+4. **Enlace alineado a la derecha (debajo de Contraseña):** Texto subrayado **"¿Olvidaste tu contraseña?"**.
+5. **Botón principal (ancho completo, estilo píldora):** Color Verde Esmeralda (`#005F43`), texto blanco **"Iniciar sesión"**.
+6. **Separador:** Línea horizontal a ambos lados con el texto centrado **"o continúa con"**.
+7. **Botones de acceso social (ancho completo, fondo blanco, borde gris/plata, estilo píldora):**
+   - **"Google"** (con icono de Google a la izquierda).
+   - **"Apple"** (con icono de Apple a la izquierda).
+8. **Acciones inferiores centradas:**
+   - **"Continuar como invitado"**
+   - **"Registrarse"** (subrayado)
+
+### 4. Credenciales de prueba y comportamiento interactivo
+- Configura un usuario y contraseña de prueba para validar el inicio de sesión local, por ejemplo:
+  - **Correo / Usuario de prueba:** `demo@madnass.com`
+  - **Contraseña de prueba:** `MadNass2026`
+- Al pulsar **"Iniciar sesión"**:
+  - Valida que los campos no estén vacíos y coincidan con las credenciales de prueba.
+  - Si son correctos, muestra un mensaje o estado de bienvenida exitoso (por ejemplo, `Snackbar` o diálogo de confirmación).
+  - Si son incorrectos, muestra un mensaje de error claro debajo de los campos o en un `Snackbar`.
+- Muestra también una pequeña pista visual discreta o nota en pantalla (o en comentarios/UI de prueba) con el correo y contraseña de prueba para facilitar las pruebas en el emulador.
+- Agrega acciones de retroalimentación visual (`Snackbar` o diálogo) para los botones **"¿Olvidaste tu contraseña?"**, **"Google"**, **"Apple"**, **"Continuar como invitado"** y **"Registrarse"**.
+
+### 5. Entrega
+- Genera todos los archivos de `v1.0/` completos y listos para abrirse en Android Studio, incluyendo `@Preview` de Jetpack Compose para ambas pantallas.
